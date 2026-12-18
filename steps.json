@@ -62,8 +62,10 @@
             "exec",
             "stlc",
             "--",
-            "--property=$property",
-            "--strategy=${strategy}"
+            "--property=${property}",
+            "--strategy=${strategy}",
+            "--seed",
+            "${seed}"
           ]
         }
       }
@@ -80,9 +82,27 @@
             "exec",
             "stlc-sampler",
             "--",
-            "--property=$property",
+            "--property=${property}",
             "--strategy=${strategy}",
-            "--count=$tests"
+            "--count=${tests}"
+          ]
+        }
+      }
+    ],
+    "test": [
+      {
+        "Command": {
+          "run_at": "${workload_path}",
+          "command": "opam",
+          "args": [
+            "exec",
+            "--",
+            "dune",
+            "exec",
+            "stlc-replay",
+            "--",
+            "${inputs}",
+            "${property}"
           ]
         }
       }

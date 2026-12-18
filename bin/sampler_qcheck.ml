@@ -70,7 +70,7 @@ let make ~name gen f =
       elapsed_s;
     }
 
-let int = small_int
+let int = nat_small
 
 (** -- Validity properties *)
 let prop_Q_SinglePreserve ~gen ~count ~seed =

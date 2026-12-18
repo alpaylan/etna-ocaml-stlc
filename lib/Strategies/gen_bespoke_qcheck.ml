@@ -26,7 +26,7 @@ let genExactExpr (ctx : ctx) (t : typ) : expr QCheck2.Gen.t =
   let genVar (ctx : ctx) t =
     let open List in
     let vars = filter (fun i -> nth ctx i = t) (0 --- (length ctx - 1)) in
-    if length vars = 0 then [] else [ e_var <$> oneofl vars ]
+    if length vars = 0 then [] else [ e_var <$> oneof_list vars ]
   in
   let rec go n ctx t =
     let genAbs ctx t1 t2 = e_abs t1 <$> go (n - 1) (t1 :: ctx) t2 in
