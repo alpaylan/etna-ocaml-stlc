@@ -2,6 +2,11 @@ name = "stlc-ocaml"
 language = "OCaml"
 description = "Simply Typed Lambda Calculus property-based testing workload (OCaml)."
 
+strategies = [
+  "qcheck:bespoke",
+  "qcheck:typebased",
+]
+
 mutations = [
   "shift_var_none",
   "shift_var_all",

@@ -1,4 +1,4 @@
 (executables
- (public_names stlc stlc-sampler)
- (names main main_sampler)
+ (public_names stlc stlc-sampler stlc-replay)
+ (names main main_sampler main_replay)
  (libraries stlc cmdliner unix qcheck threads))
